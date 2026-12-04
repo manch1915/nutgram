@@ -796,6 +796,19 @@ it('sends a poll as multipart with serialized options when there is nothing to u
     $bot->sendPoll(question: 'pick one', options: [$option], chat_id: 123);
 });
 
+it('sets a business account name without a last name', function () {
+    $bot = Nutgram::fake();
+
+    $bot->beforeApiRequest(function (Nutgram $bot, array $request) {
+        expect($request['json'])->toBe([
+            'first_name' => 'John',
+            'business_connection_id' => 'abc',
+        ]);
+    });
+
+    $bot->setBusinessAccountName(first_name: 'John', business_connection_id: 'abc');
+});
+
 describe('widgets', function () {
     it('fills chat_id and message_id in editMessageWidgetData from a widget query', function ($update) {
         $bot = Nutgram::fake($update);
